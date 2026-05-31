@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Գրականություն</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:Arial,sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#1e3a8a
+);
+
+min-height:100vh;
+
+padding:20px;
+
+color:white;
+
+overflow-x:hidden;
+
+position:relative;
+}
+
+/* GLOW */
+
+.glow{
+
+position:absolute;
+
+width:300px;
+
+height:300px;
+
+border-radius:50%;
+
+filter:blur(120px);
+
+opacity:0.25;
+
+z-index:-1;
+}
+
+.glow1{
+
+background:#2563eb;
+
+top:-100px;
+
+left:-100px;
+}
+
+.glow2{
+
+background:#38bdf8;
+
+bottom:-100px;
+
+right:-100px;
+}
+
+/* TITLE */
+
+h1{
+
+text-align:center;
+
+font-size:50px;
+
+margin-bottom:15px;
+
+text-shadow:
+0 0 20px rgba(56,189,248,0.45);
+}
+
+.subtitle{
+
+text-align:center;
+
+color:#cbd5e1;
+
+font-size:18px;
+
+margin-bottom:50px;
+}
+
+/* BOOKS */
+
+.books{
+
+width:100%;
+
+max-width:900px;
+
+margin:auto;
+
+display:flex;
+
+flex-direction:column;
+
+gap:22px;
+}
+
+/* BOOK IMAGE */
+
+.book-image{
+
+width:60px;
+
+height:85px;
+
+object-fit:cover;
+
+border-radius:12px;
+
+margin-right:18px;
+
+box-shadow:
+0 0 18px rgba(0,0,0,0.35);
+
+flex-shrink:0;
+}
+
+/* BOOK LINK */
+
+.book-link{
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+padding:24px;
+
+border-radius:24px;
+
+background:
+rgba(255,255,255,0.07);
+
+backdrop-filter:blur(14px);
+
+border:
+1px solid rgba(255,255,255,0.1);
+
+text-decoration:none;
+
+color:white;
+
+font-size:22px;
+
+font-weight:bold;
+
+transition:0.3s;
+
+box-shadow:
+0 0 25px rgba(0,0,0,0.2);
+
+gap:18px;
+}
+
+.book-link:hover{
+
+transform:
+translateY(-5px)
+scale(1.01);
+
+background:
+rgba(37,99,235,0.25);
+
+box-shadow:
+0 0 35px rgba(56,189,248,0.35);
+}
+
+.book-content{
+
+display:flex;
+
+align-items:center;
+
+min-width:0;
+}
+
+.book-content span{
+
+line-height:1.5;
+
+word-break:break-word;
+}
+
+/* ARROW */
+
+.arrow{
+
+font-size:28px;
+
+opacity:0.7;
+
+flex-shrink:0;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+
+display:block;
+
+width:260px;
+
+margin:60px auto 0;
+
+padding:18px;
+
+border-radius:18px;
+
+background:
+linear-gradient(
+to right,
+#2563eb,
+#38bdf8
+);
+
+text-align:center;
+
+text-decoration:none;
+
+color:white;
+
+font-size:20px;
+
+font-weight:bold;
+
+transition:0.3s;
+}
+
+.back-btn:hover{
+
+transform:scale(1.05);
+
+box-shadow:
+0 0 30px rgba(56,189,248,0.4);
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+body{
+
+padding:14px;
+}
+
+h1{
+
+font-size:30px;
+
+line-height:1.3;
+}
+
+.subtitle{
+
+font-size:15px;
+
+margin-bottom:30px;
+}
+
+.books{
+
+gap:18px;
+}
+
+.book-link{
+
+padding:16px;
+
+border-radius:18px;
+
+font-size:15px;
+}
+
+.book-image{
+
+width:45px;
+
+height:65px;
+
+margin-right:12px;
+}
+
+.book-content span{
+
+line-height:1.4;
+}
+
+.arrow{
+
+font-size:20px;
+}
+
+.back-btn{
+
+width:100%;
+
+font-size:16px;
+
+padding:16px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<h1>📚 Բժշկական Գրականություն</h1>
+
+<div class="subtitle">
+
+Սեղմիր գրքի վրա և սկսիր կարդալ 😎
+
+</div>
+
+<div class="books">
+
+<!-- BOOK 1 -->
+
+<a
+href="https://drive.google.com/file/d/1BZn-J9KnlrC4jPJJAJ3w2-XeHgXorhUq/view?usp=drive_link"
+target="_blank"
+class="book-link">
+
+<div class="book-content">
+
+<img
+src="plastic-surgery.jpg"
+class="book-image">
+
+<span>
+
+Grabb and Smith's Plastic Surgery by Charles
+
+</span>
+
+</div>
+
+<div class="arrow">
+
+↗
+
+</div>
+
+</a>
+
+<!-- BOOK 2 -->
+
+<a
+href="https://drive.google.com/file/d/1ZA7cqPC8xp-WjysN-hdj99DmCYxCzEsr/view?usp=drive_link"
+target="_blank"
+class="book-link">
+
+<div class="book-content">
+
+<img
+src="anatomy-atlas.jpg"
+class="book-image">
+
+<span>
+
+Abrahams' and McMinn's Clinical Atlas of Human Anatomy, 8th Edition
+
+</span>
+
+</div>
+
+<div class="arrow">
+
+↗
+
+</div>
+
+</a>
+
+<!-- BOOK 3 -->
+
+<a
+href="https://drive.google.com/file/d/1p3tTItzK97h7Ud6OkZCddvNqpW-1J4fJ/view?usp=drive_link"
+target="_blank"
+class="book-link">
+
+<div class="book-content">
+
+<img
+src="pharm-basic.jpg"
+class="book-image">
+
+<span>
+
+Basic and Clinical Pharmacology 14th Edition by Bertram G. Katzung
+
+</span>
+
+</div>
+
+<div class="arrow">
+
+↗
+
+</div>
+
+</a>
+
+<!-- BOOK 4 -->
+
+<a
+href="https://drive.google.com/file/d/1M0UXE4CjXU5IcwM6g3nLkyl_Y14cZDav/view?usp=drive_link"
+target="_blank"
+class="book-link">
+
+<div class="book-content">
+
+<img
+src="goodman-pharm.jpg"
+class="book-image">
+
+<span>
+
+Goodman and Gilman's The Pharmacological Basis of Therapeutics, 13th Edition
+
+</span>
+
+</div>
+
+<div class="arrow">
+
+↗
+
+</div>
+
+</a>
+
+<!-- BOOK 5 -->
+
+<a
+href="https://drive.google.com/file/d/1wJYRop4gOkrq6lY8-N1tLgskq3-9rZkD/view?usp=drive_link"
+target="_blank"
+class="book-link">
+
+<div class="book-content">
+
+<img
+src="rang-pharm.jpg"
+class="book-image">
+
+<span>
+
+Rang & Dale's Pharmacology 9th Edition
+
+</span>
+
+</div>
+
+<div class="arrow">
+
+↗
+
+</div>
+
+</a>
+
+</div>
+
+<a href="index.html" class="back-btn">
+
+⬅ Գլխավոր էջ
+
+</a>
+
+</body>
+
+</html>

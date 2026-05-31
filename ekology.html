@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Էկոլոգիա Թեստ</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:Arial,sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#1e3a8a
+);
+
+min-height:100vh;
+
+padding:40px;
+
+color:white;
+
+overflow-x:hidden;
+
+position:relative;
+}
+
+/* GLOW */
+
+.glow{
+
+position:absolute;
+
+width:300px;
+
+height:300px;
+
+border-radius:50%;
+
+filter:blur(120px);
+
+opacity:0.25;
+
+z-index:-1;
+}
+
+.glow1{
+
+background:#2563eb;
+
+top:-100px;
+
+left:-100px;
+}
+
+.glow2{
+
+background:#38bdf8;
+
+bottom:-100px;
+
+right:-100px;
+}
+
+/* BOX */
+
+.box{
+
+max-width:950px;
+
+margin:auto;
+
+background:
+rgba(255,255,255,0.07);
+
+backdrop-filter:blur(16px);
+
+border:
+1px solid rgba(255,255,255,0.12);
+
+padding:40px;
+
+border-radius:35px;
+
+box-shadow:
+0 0 40px rgba(0,0,0,0.35);
+}
+
+/* TITLE */
+
+h1{
+
+text-align:center;
+
+font-size:42px;
+
+margin-bottom:15px;
+
+text-shadow:
+0 0 20px rgba(56,189,248,0.45);
+}
+
+/* INFO */
+
+.info{
+
+text-align:center;
+
+color:#cbd5e1;
+
+margin-bottom:35px;
+
+font-size:18px;
+}
+
+/* QUESTION */
+
+.question{
+
+background:
+rgba(255,255,255,0.05);
+
+border:
+1px solid rgba(255,255,255,0.08);
+
+padding:28px;
+
+margin:28px 0;
+
+border-radius:24px;
+
+transition:0.3s;
+}
+
+.question:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+0 0 25px rgba(56,189,248,0.2);
+}
+
+/* QUESTION TEXT */
+
+.question h3{
+
+line-height:1.8;
+
+font-size:20px;
+
+margin-bottom:24px;
+
+color:white;
+}
+
+/* ANSWERS */
+
+label{
+
+display:block;
+
+padding:16px;
+
+margin-bottom:14px;
+
+border-radius:16px;
+
+background:
+rgba(255,255,255,0.06);
+
+cursor:pointer;
+
+transition:0.25s;
+
+border:
+1px solid transparent;
+
+line-height:1.6;
+}
+
+label:hover{
+
+background:
+rgba(37,99,235,0.35);
+
+transform:scale(1.01);
+}
+
+/* RADIO */
+
+input[type="radio"]{
+
+margin-right:12px;
+
+transform:scale(1.15);
+}
+
+/* CORRECT */
+
+.correct{
+
+background:
+rgba(34,197,94,0.25) !important;
+
+border:
+1px solid #22c55e !important;
+
+box-shadow:
+0 0 15px rgba(34,197,94,0.4);
+}
+
+/* WRONG */
+
+.wrong{
+
+background:
+rgba(239,68,68,0.2) !important;
+
+border:
+1px solid #ef4444 !important;
+
+box-shadow:
+0 0 15px rgba(239,68,68,0.35);
+}
+
+/* BUTTON */
+
+button{
+
+width:100%;
+
+padding:20px;
+
+margin-top:35px;
+
+border:none;
+
+border-radius:18px;
+
+background:
+linear-gradient(
+to right,
+#2563eb,
+#38bdf8
+);
+
+color:white;
+
+font-size:21px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:0.3s;
+
+box-shadow:
+0 0 25px rgba(37,99,235,0.35);
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+0 0 35px rgba(56,189,248,0.45);
+}
+
+/* RESULT */
+
+#result{
+
+text-align:center;
+
+margin-top:35px;
+
+font-size:34px;
+
+font-weight:bold;
+
+color:#38bdf8;
+
+text-shadow:
+0 0 15px rgba(56,189,248,0.45);
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+body{
+
+padding:20px;
+}
+
+.box{
+
+padding:25px;
+}
+
+h1{
+
+font-size:30px;
+}
+
+.question h3{
+
+font-size:17px;
+}
+
+label{
+
+font-size:15px;
+}
+
+button{
+
+font-size:18px;
+padding:16px;
+}
+
+#result{
+
+font-size:26px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<div class="box">
+
+<h1>🌿 Էկոլոգիա Թեստ</h1>
+
+<div class="info">
+
+24 հարց • 1 ճիշտ պատասխան = 1 միավոր
+
+</div>
+
+<div id="quiz"></div>
+
+<button onclick="checkAnswers()">
+
+Ստուգել Թեստը ✅
+
+</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getDatabase,
+ref,
+onValue
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyAlAr6PmHCoUC1lp9Ci3FDnVn6gG0e3AVQ",
+
+authDomain: "medical-platform-9788b.firebaseapp.com",
+
+databaseURL:
+"https://medical-platform-9788b-default-rtdb.firebaseio.com",
+
+projectId: "medical-platform-9788b",
+
+storageBucket: "medical-platform-9788b.appspot.com",
+
+messagingSenderId: "951837619312",
+
+appId: "1:951837619312:web:1ec722f418c6a3e6cfb0b5"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getDatabase(app);
+
+const quiz = document.getElementById("quiz");
+
+let questions = [];
+
+onValue(ref(db,"questions/ekologia"), (snapshot)=>{
+
+quiz.innerHTML = "";
+
+questions = [];
+
+snapshot.forEach((child)=>{
+
+questions.push(child.val());
+
+});
+
+questions.forEach((q,index)=>{
+
+const div = document.createElement("div");
+
+div.classList.add("question");
+
+div.innerHTML = `
+
+<h3>${index+1}. ${q.question}</h3>
+
+<label ${q.correct === "A" ? 'data-correct="true"' : ""}>
+<input type="radio" name="q${index}" value="A">
+${q.a}
+</label>
+
+<label ${q.correct === "B" ? 'data-correct="true"' : ""}>
+<input type="radio" name="q${index}" value="B">
+${q.b}
+</label>
+
+<label ${q.correct === "C" ? 'data-correct="true"' : ""}>
+<input type="radio" name="q${index}" value="C">
+${q.c}
+</label>
+
+<label ${q.correct === "D" ? 'data-correct="true"' : ""}>
+<input type="radio" name="q${index}" value="D">
+${q.d}
+</label>
+
+`;
+
+quiz.appendChild(div);
+
+});
+
+});
+
+window.checkAnswers = function(){
+
+let score = 0;
+
+const questionBoxes =
+document.querySelectorAll(".question");
+
+questionBoxes.forEach((question,index)=>{
+
+const selected =
+question.querySelector("input[type='radio']:checked");
+
+const correct =
+question.querySelector("[data-correct='true']");
+
+correct.classList.add("correct");
+
+if(selected){
+
+if(selected.value === questions[index].correct){
+
+score++;
+
+}else{
+
+selected.parentElement.classList.add("wrong");
+
+}
+
+}
+
+});
+
+document.getElementById("result").innerHTML =
+
+"🎯 Քո արդյունքը՝ " +
+score + "/" + questions.length;
+
+};
+
+</script>
+
+</body>
+
+</html>

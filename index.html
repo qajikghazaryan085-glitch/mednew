@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Med Students - Ուսումնական Հարթակ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0f172a',
+                        medical: '#10b981',
+                        medicalHover: '#059669',
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .nav-link:hover {
+            color: #10b981;
+        }
+        .feature-card, .course-card {
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover, .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.12);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <nav class="bg-white shadow-sm py-4 px-8 sticky top-0 z-50 flex justify-between items-center">
+        <div class="flex items-center gap-2 text-navy font-bold text-xl tracking-wide">
+            <i class="fa-solid fa-house-medical text-medical text-2xl"></i>
+            FOR MED STUDENTS
+        </div>
+        
+        <div class="hidden md:flex gap-8 font-semibold text-sm text-slate-600">
+            <a href="#hero-section" class="nav-link transition">ԳԼԽԱՎՈՐ</a>
+            <a href="#features-section" class="nav-link transition">ԾԱՌԱՅՈՒԹՅՈՒՆՆԵՐ</a>
+            <a href="#courses-section" class="nav-link transition">ԹԵՍՏԵՐ</a>
+        </div>
+
+        <div class="flex gap-4 items-center">
+            <a href="login.html" id="loginBtn" class="px-5 py-2 rounded-full border-2 border-medical text-medical font-bold hover:bg-medical hover:text-white transition text-sm">Մուտք</a>
+            <a href="register.html" id="registerBtn" class="px-5 py-2 rounded-full bg-medical text-white font-bold hover:bg-medicalHover transition text-sm">Գրանցվել</a>
+
+            <a href="profile.html" id="profileBtn" class="hidden px-5 py-2 rounded-full bg-slate-100 text-navy font-bold hover:bg-slate-200 transition text-sm flex items-center gap-2 border border-slate-200">
+                <i class="fa-solid fa-user text-medical"></i> Իմ Պրոֆիլը
+            </a>
+            <button id="logoutBtn" onclick="logout()" class="hidden px-5 py-2 rounded-full bg-red-500 text-white font-bold hover:bg-red-600 transition text-sm">Դուրս գալ</button>
+        </div>
+    </nav>
+
+    <header id="hero-section" class="max-w-7xl mx-auto px-8 py-20 w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6 text-center md:text-left">
+            <span class="px-4 py-1.5 bg-emerald-50 text-medical text-xs font-bold rounded-full uppercase tracking-wider">Բժշկական Ուսումնական Հարթակ</span>
+            <h1 class="text-4xl md:text-5xl font-black text-navy leading-tight">
+                Ամեն ինչ <br><span class="text-medical">ուսանողների</span> համար մեկ վայրում
+            </h1>
+            <p class="text-slate-500 text-lg max-w-lg">
+               
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-2">
+                <a href="#courses-section" class="px-8 py-4 bg-medical text-white font-bold rounded-xl hover:bg-medicalHover shadow-lg shadow-emerald-100 transition text-center">Սկսել Ուսումը</a>
+                <a href="literature.html" class="px-8 py-4 bg-white text-navy font-bold rounded-xl border border-slate-200 hover:bg-slate-50 transition text-center">Գրականություն</a>
+            </div>
+        </div>
+        <div class="hidden md:flex justify-center">
+            <div class="w-80 h-80 bg-emerald-50 rounded-full flex items-center justify-center text-[120px] text-medical shadow-inner border border-emerald-100 animate-pulse">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+        </div>
+    </header>
+
+    <section id="features-section" class="bg-white py-20 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-8 w-full">
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <h2 class="text-3xl font-extrabold text-navy">Ի՞նչ ենք առաջարկում ուսանողներին</h2>
+                <p class="text-slate-400 mt-2">Մենք նպատակ ունենք հեշտացնելու բարդ բժշկական գրականության յուրացումը։</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="feature-card bg-slate-50 p-8 rounded-2xl border border-slate-100">
+                    <div class="text-3xl text-medical mb-4 bg-white w-12 h-12 flex items-center justify-center rounded-xl shadow-sm"><i class="fa-solid fa-file-powerpoint"></i></div>
+                    <h3 class="text-xl font-bold text-navy mb-2">Սլայդներ</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Բժշկական տարբեր թեմաներով պատրաստի, բարձր որակի ուսումնական սլայդների պատրաստում և տրամադրում։</p>
+                </div>
+                <div class="feature-card bg-slate-50 p-8 rounded-2xl border border-slate-100">
+                    <div class="text-3xl text-medical mb-4 bg-white w-12 h-12 flex items-center justify-center rounded-xl shadow-sm"><i class="fa-solid fa-language"></i></div>
+                    <h3 class="text-xl font-bold text-navy mb-2">Գրականության Թարգմանություն</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Օտարալեզու բժշկական բարդ նյութերի, հոդվածների և դասագրքերի արագ ու հասկանալի թարգմանություն հայերեն։</p>
+                </div>
+                <div class="feature-card bg-slate-50 p-8 rounded-2xl border border-slate-100">
+                    <div class="text-3xl text-medical mb-4 bg-white w-12 h-12 flex items-center justify-center rounded-xl shadow-sm"><i class="fa-solid fa-vial-circle-check"></i></div>
+                    <h3 class="text-xl font-bold text-navy mb-2">Բարդացված Թեստեր</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed"> Խորացված թեստային համակարգ՝ ինքնաստուգման համար։</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses-section" class="max-w-7xl mx-auto px-8 py-20 w-full">
+        <div class="text-center max-w-xl mx-auto mb-16">
+            <h2 class="text-3xl font-extrabold text-navy">Ուսումնական Բաժիններ</h2>
+            <p class="text-slate-500 mt-2">Ընտրեք Ձեր կուրսը:</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+            <div class="course-card bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="text-4xl mb-4">🧬</div>
+                    <h3 class="text-xl font-bold text-navy mb-2">1-3 Կուրսեր</h3>
+                    <p class="text-slate-400 text-sm mb-6">Անատոմիա, Կենսաքիմիա, Ֆիզիոլոգիա, Ֆարմակոլոգիա և այլ բազային առարկաներ։</p>
+                </div>
+                <a href="courses1-3.html" class="w-full py-3 bg-slate-100 text-center font-bold text-navy rounded-xl hover:bg-medical hover:text-white transition text-sm">Դիտել Առարկաները</a>
+            </div>
+
+            <div class="course-card bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="text-4xl mb-4">🏥</div>
+                    <h3 class="text-xl font-bold text-navy mb-2">4-րդ Կուրս</h3>
+                    <p class="text-slate-400 text-sm mb-6">Թերապիա, Վիրաբուժություն, Նյարդաբանություն, Գինեկոլոգիա և կլինիկական հիմունքներ։</p>
+                </div>
+                <a href="course4.html" class="w-full py-3 bg-slate-100 text-center font-bold text-navy rounded-xl hover:bg-medical hover:text-white transition text-sm">Դիտել Առարկաները</a>
+            </div>
+
+            <div class="course-card bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="text-4xl mb-4">🎓</div>
+                    <h3 class="text-xl font-bold text-navy mb-2">5-6 Կուրսեր</h3>
+                    <p class="text-slate-400 text-sm mb-6">Նեղ մասնագիտական կլինիկական առարկաներ, հոսպիտալային թերապիա և օրդինատուրայի նախապատրաստում։</p>
+                </div>
+                <a href="course56.html" class="w-full py-3 bg-slate-100 text-center font-bold text-navy rounded-xl hover:bg-medical hover:text-white transition text-sm">Շուտով</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-navy text-slate-400 py-10 px-8 w-full">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2 text-white font-bold text-lg tracking-wide">
+                <i class="fa-solid fa-house-medical text-medical"></i>
+                FOR MED STUDENTS
+            </div>
+            <div class="text-sm text-slate-500">&copy; 2026 For Med Students. Բոլոր իրավունքները պաշտպանված են:</div>
+        </div>
+    </footer>
+
+    <script type="module" src="firebase.js"></script>
+    <script type="module">
+        import { auth } from "./firebase.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        // Վերցնում ենք DOM էլեմենտները
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const profileBtn = document.getElementById('profileBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // Հետևում ենք օգտատիրոջ կարգավիճակին (Logged In / Logged Out)
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // Օգտատերը ներսում է
+                loginBtn.classList.add('hidden');
+                registerBtn.classList.add('hidden');
+                profileBtn.classList.remove('hidden');
+                logoutBtn.classList.remove('hidden');
+            } else {
+                // Օգตատերը դուրս է եկել
+                loginBtn.classList.remove('hidden');
+                registerBtn.classList.remove('hidden');
+                profileBtn.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+            }
+        });
+
+        // Դուրս գալու (Logout) ֆունկցիան
+        window.logout = function() {
+            auth.signOut().then(() => {
+                // Դուրս գալուց հետո թարմացնում ենք էջը, որպեսզի կոճակները փոխվեն
+                window.location.reload();
+            }).catch((error) => {
+                console.error("Sign out error: ", error);
+            });
+        }
+    </script>
+</body>
+</html>
